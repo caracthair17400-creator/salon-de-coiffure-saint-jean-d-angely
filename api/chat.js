@@ -67,7 +67,8 @@ export default async function handler(req, res) {
     if (!reply) return res.status(502).json({ error: 'Pas de réponse, reformulez votre question.' });
     return res.status(200).json({ reply });
   } catch (e) {
-    return res.status(504).json({ error: 'Le service met trop de temps à répondre.' });
+    console.error('Chat handler error:', e);
+    return res.status(504).json({ error: 'Le service met trop de temps à répondre.', detail: String(e && e.message || e) });
   } finally {
     clearTimeout(timer);
   }
