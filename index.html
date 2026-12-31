@@ -517,6 +517,10 @@ img.th{width:90px;height:112px;object-fit:cover;border-radius:10px;display:block
 <script>(function(){
 var API='/api/chat'; /* si l'API est sur un autre domaine : mettre son adresse complète ici */
 var hist=[],busy=false,open=false;
+var PLANITY_URL='https://www.planity.com/caracthair-17400-saint-jean-dangely-dgr';
+function cleanBotText(t){return String(t||'').replace(/(?:sur notre page Planity\s*:?\s*)?https?:\/\/\S+/gi,'').replace(/\bwww\.\S+/gi,'').replace(/\s{2,}/g,' ').trim();}
+function appendPlanityCta(el){if(!el||el.querySelector('.chat-cta-planity'))return;var a=document.createElement('a');a.href=PLANITY_URL;a.target='_blank';a.rel='noopener noreferrer';a.className='chat-cta-planity';
+a.textContent='Réserver en ligne';el.appendChild(a);}
 var b=document.createElement('button');b.id='cw-b';b.type='button';b.setAttribute('aria-label','Ouvrir le chat');b.setAttribute('aria-expanded','false');
 b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
 var p=document.createElement('div');p.id='cw-p';p.setAttribute('role','dialog');p.setAttribute('aria-label','Chat avec le salon');
@@ -533,7 +537,10 @@ document.addEventListener('keydown',function(e){if(open&&e.key==='Escape')tog(fa
 window.__cw={open:function(v){tog(v,true)},ref:ref};if(document.body.getAttribute('data-cwopen')==='1')tog(true,true);
 f.addEventListener('submit',function(e){e.preventDefault();var t=i.value.trim();if(!t||busy)return;i.value='';add('u',t);hist.push({role:'user',text:t});busy=true;s.disabled=true;var w=add('w','…');
 var c=new AbortController(),to=setTimeout(function(){c.abort()},25000);
-fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)}),signal:c.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.reply)throw new Error(j&&j.error||'err');return j.reply})}).then(function(a){w.className='a';w.textContent=a;hist.push({role:'assistant',text:a})}).catch(function(){hist.pop();w.className='e';w.textContent='Le chat est momentanément indisponible. Vous pouvez nous appeler au 07 60 83 21 85 ou réserver en ligne.'}).then(function(){clearTimeout(to);busy=false;s.disabled=false;m.scrollTop=m.scrollHeight;i.focus()})});
+fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)}),signal:c.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.reply)throw 0;
+var txt=cleanBotText(j.reply);w.textContent=txt;appendPlanityCta(w);hist.push({role:'assistant',text:txt});
+busy=false;s.disabled=false;clearTimeout(to);m.scrollTop=m.scrollHeight});})
+.catch(function(){w.textContent='Désolé, une erreur est survenue. Réessayez ou réservez directement sur Planity.';appendPlanityCta(w);busy=false;s.disabled=false;clearTimeout(to);});
 })();</script>
 
 
