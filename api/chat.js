@@ -56,7 +56,11 @@ export default async function handler(req, res) {
       }),
       signal: ctrl.signal,
     });
-    if (!r.ok) return res.status(502).json({ error: 'Le service de réponse est indisponible.' });
+          if (!r.ok) {
+      const errText = await r.text();
+      console.error('Gemini API error:', r.status, errText);
+      return res.status(502).json({ error: 'Le service de réponse est indisponible.', status: r.status, detail: errText });
+    }
     const data = await r.json();
     const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
     const reply = parts ? parts.map((p) => p.text || '').join('').trim() : '';
