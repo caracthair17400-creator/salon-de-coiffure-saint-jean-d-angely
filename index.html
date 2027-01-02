@@ -541,6 +541,7 @@ var PRESETS={
 	'Enfant':[],
 	'Couleur & soins':[]
 };
+q.style.display='flex';q.style.flexWrap='nowrap';q.style.gap='4px';q.style.overflowX='auto';q.style.scrollbarWidth='none';
 p.appendChild(h);p.appendChild(m);p.appendChild(q);p.appendChild(f);document.body.appendChild(b);document.body.appendChild(p);
 [
   ['Homme','Tarifs hommes et barbes'],
@@ -549,7 +550,7 @@ p.appendChild(h);p.appendChild(m);p.appendChild(q);p.appendChild(f);document.bod
   ['Couleur & soins','Tarifs couleur, permanente, balayage, événements et soins']
 ].forEach(function(item){
   var qb=document.createElement('button');qb.type='button';qb.textContent=item[0];
-  qb.style.background='#fff';qb.style.color='#e973c6';qb.style.border='1.5px solid #e973c6';qb.style.borderRadius='999px';qb.style.padding='5px 12px';qb.style.cursor='pointer';qb.style.fontWeight='500';
+  qb.style.background='#fff';qb.style.color='#e973c6';qb.style.border='1.5px solid #e973c6';qb.style.borderRadius='999px';qb.style.padding='3px 6px';qb.style.fontSize='10px';qb.style.lineHeight='1.1';qb.style.whiteSpace='nowrap';qb.style.flex='0 0 auto';qb.style.cursor='pointer';qb.style.fontWeight='500';
   qb.addEventListener('click',function(){Array.prototype.forEach.call(q.children,function(btn){btn.style.background='#fff';btn.style.color='#e973c6';});qb.style.background='#e973c6';qb.style.color='#fff';var k=item[0],list=PRESETS[k];if(Array.isArray(list)){var ub=add('u',item[1]);ub.style.padding='6px 12px';ub.style.fontSize='0.9em';ub.style.maxWidth='78%';if(!list.length){add('a','Tarifs en cours de mise à jour.');return;}var box=document.createElement('div');box.className='a';box.style.whiteSpace='pre-line';box.style.lineHeight='1.25';box.textContent=list.map(function(it){return it.titre+'\n'+it.prix.replace(/\s*€/,'\u00A0€');}).join('\n\n');var link=document.createElement('a');link.href='https://www.planity.com/caracthair-17400-saint-jean-dangely-dgr';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Réserver en ligne';link.style.display='inline-block';link.style.marginTop='10px';link.style.padding='6px 14px';link.style.borderRadius='999px';link.style.background='#e973c6';link.style.color='#fff';link.style.textDecoration='none';link.style.fontWeight='500';box.appendChild(document.createElement('br'));box.appendChild(link);m.appendChild(box);m.scrollTop=m.scrollHeight;}else{sendMsg(item[1]);}});
   q.appendChild(qb);
 });
