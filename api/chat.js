@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Message invalide.' });
   }
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 35000);
   try {
