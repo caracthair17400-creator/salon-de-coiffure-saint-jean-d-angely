@@ -550,15 +550,16 @@ var PRESETS={
 	'Enfant':[].join('\n'),
 	'Couleur & soins':[].join('\n')
 };
-{
+p.appendChild(h);p.appendChild(m);p.appendChild(q);p.appendChild(f);document.body.appendChild(b);document.body.appendChild(p);
+[
   ['Homme','Tarifs hommes et barbes'],
   ['Femme','Tarifs femmes (coiffage, coupe, brushing, mise en plis)'],
   ['Enfant','Tarifs enfants et ados'],
   ['Couleur & soins','Tarifs couleur, permanente, balayage, événements et soins']
 ].forEach(function(item){
   var qb=document.createElement('button');qb.type='button';qb.textContent=item[0];
-	qb.addEventListener('click',function(){var k=item[0];if(PRESETS[k]){add('u',item[1]);hist.push({role:'user',text:item[1]});add('a',PRESETS[k]);hist.push({role:'assistant',text:PRESETS[k]});}else{sendMsg(item[1]);}});
-	q.appendChild(qb);
+  qb.addEventListener('click',function(){var k=item[0];if(PRESETS[k]){add('u',item[1]);hist.push({role:'user',text:item[1]});add('a',PRESETS[k]);hist.push({role:'assistant',text:PRESETS[k]});}else{sendMsg(item[1]);}});
+  q.appendChild(qb);
 });
 function add(c,t){var d=document.createElement('div');d.className=c;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
 function cfg(){try{if(window.__getD)return window.__getD().cb||{};return JSON.parse(document.getElementById('data').textContent).cb||{}}catch(e){return{}}}
