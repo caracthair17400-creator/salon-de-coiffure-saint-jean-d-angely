@@ -541,7 +541,7 @@ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.s
 var txt=cleanBotText(j.reply);w.textContent=txt;appendPlanityCta(w);hist.push({role:'assistant',text:txt});
 busy=false;s.disabled=false;clearTimeout(to);m.scrollTop=m.scrollHeight});})
 .catch(function(){w.textContent='Désolé, une erreur est survenue. Réessayez ou réservez directement sur Planity.';appendPlanityCta(w);busy=false;s.disabled=false;clearTimeout(to);});
-})();</script>
+});</script>
 
 
 </body></html>
