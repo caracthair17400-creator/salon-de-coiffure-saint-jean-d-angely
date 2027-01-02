@@ -513,6 +513,8 @@ img.th{width:90px;height:112px;object-fit:cover;border-radius:10px;display:block
 .mdl.side .mbx{pointer-events:auto;max-width:340px;max-height:70vh;box-shadow:0 10px 40px rgba(0,0,0,.35);border:1px solid #1ea7e1}
 @media (min-width:641px){#cw-b{bottom:calc(24px + env(safe-area-inset-bottom,0px))}body:has(.fab.pr) #cw-b{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 .chat-cta-planity{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:#e95fd6;color:#fff;font-weight:600;text-decoration:none}
+#cw-q{display:flex;gap:6px;padding:0 14px 10px;flex-wrap:wrap}
+#cw-q button{border:1px solid var(--line,#ccc);background:var(--soft,#f3eef5);color:var(--ink,#222);border-radius:999px;padding:5px 10px;font-size:.8rem;cursor:pointer}
 </style>
 <script>(function(){
 var API='/api/chat'; /* si l'API est sur un autre domaine : mettre son adresse complète ici */
@@ -527,7 +529,18 @@ var p=document.createElement('div');p.id='cw-p';p.setAttribute('role','dialog');
 var h=document.createElement('div');h.id='cw-h';var ht=document.createElement('span');ht.textContent='Une question ?';var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Fermer le chat');x.textContent='×';h.appendChild(ht);h.appendChild(x);
 var m=document.createElement('div');m.id='cw-m';m.setAttribute('aria-live','polite');
 var f=document.createElement('form');f.id='cw-f';var i=document.createElement('input');i.type='text';i.maxLength=500;i.placeholder='Votre message…';i.setAttribute('aria-label','Votre message');i.autocomplete='off';var s=document.createElement('button');s.type='submit';s.textContent='Envoyer';f.appendChild(i);f.appendChild(s);
-p.appendChild(h);p.appendChild(m);p.appendChild(f);document.body.appendChild(b);document.body.appendChild(p);
+var q=document.createElement('div');q.id='cw-q';
+[
+  ['Homme','Tarifs hommes et barbes'],
+  ['Femme','Tarifs femmes (coiffage, coupe, brushing, mise en plis)'],
+  ['Enfant','Tarifs enfants et ados'],
+  ['Couleur & soins','Tarifs couleur, permanente, balayage, événements et soins']
+].forEach(function(item){
+  var qb=document.createElement('button');qb.type='button';qb.textContent=item[0];
+  qb.addEventListener('click',function(){sendMsg(item[1]);});
+  q.appendChild(qb);
+});
+p.appendChild(h);p.appendChild(m);p.appendChild(q);p.appendChild(f);document.body.appendChild(b);document.body.appendChild(p);
 function add(c,t){var d=document.createElement('div');d.className=c;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
 function cfg(){try{if(window.__getD)return window.__getD().cb||{};return JSON.parse(document.getElementById('data').textContent).cb||{}}catch(e){return{}}}
 function ref(){var cb=cfg();ht.textContent=cb.title||'Une question ?';if(open&&!hist.length){m.textContent='';add('a',cb.welcome||'Bonjour ! Posez-moi vos questions sur nos tarifs, nos horaires ou nos lissages. Pour réserver, passez par le bouton « Réserver en ligne ».')}}
@@ -535,11 +548,16 @@ function tog(v,nf){open=v;p.classList.toggle('open',v);b.style.display=v?'none':
 b.addEventListener('click',function(){tog(true)});x.addEventListener('click',function(){tog(false)});
 document.addEventListener('keydown',function(e){if(open&&e.key==='Escape')tog(false)});
 window.__cw={open:function(v){tog(v,true)},ref:ref};if(document.body.getAttribute('data-cwopen')==='1')tog(true,true);
-f.addEventListener('submit',function(e){e.preventDefault();var t=i.value.trim();if(!t||busy)return;i.value='';add('u',t);hist.push({role:'user',text:t});busy=true;s.disabled=true;var w=add('w','…');
-var c=new AbortController(),to=setTimeout(function(){c.abort()},25000);
-fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)}),signal:c.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.reply)throw 0;
-var txt=cleanBotText(j.reply);w.textContent=txt;appendPlanityCta(w);hist.push({role:'assistant',text:txt});
-busy=false;s.disabled=false;clearTimeout(to);m.scrollTop=m.scrollHeight});})
-.catch(function(){w.textContent='Désolé, une erreur est survenue. Réessayez ou réservez directement sur Planity.';appendPlanityCta(w);busy=false;s.disabled=false;clearTimeout(to);});
+function sendMsg(t){
+  t=String(t||'').trim();
+  if(!t||busy)return;
+  i.value='';add('u',t);hist.push({role:'user',text:t});busy=true;s.disabled=true;var w=add('w','...');
+  var c=new AbortController(),to=setTimeout(function(){c.abort();},25000);
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)}),signal:c.signal})
+  	.then(function(r){return r.json().then(function(j){if(!r.ok||!j.reply)throw 0;return j;});})
+		.then(function(j){var txt=cleanBotText(j.reply);w.textContent=txt;hist.push({role:'assistant',text:txt});busy=false;s.disabled=false;clearTimeout(to);m.scrollTop=m.scrollHeight;})
+		.catch(function(){w.textContent='Désolé, une erreur est survenue. Réessayez ou réservez directement sur Planity.';appendPlanityCta(w);busy=false;s.disabled=false;clearTimeout(to);});
+}
+f.addEventListener('submit',function(e){e.preventDefault();sendMsg(i.value);});
 });})();</script>
 </body></html>
