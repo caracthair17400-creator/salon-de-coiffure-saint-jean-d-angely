@@ -532,10 +532,10 @@ var f=document.createElement('form');f.id='cw-f';var i=document.createElement('i
 var q=document.createElement('div');q.id='cw-q';
 var PRESETS={
 	'Homme':[
-		{titre:'Dégradé à blanc',prix:'20 €',detail:'Dégradé à blanc sur les côtés et la nuque jusqu\'à la longueur souhaitée sur le dessus, lavage et coiffage inclus.'},
-		{titre:'Classique',prix:'20 €',detail:'Bain lavant, coupe traditionnelle (ciseaux ou tondeuse, hors dégradé à blanc) et mise en forme légère. Idéal pour un rendu net, naturel et intemporel.'},
-		{titre:'Forfait Coupe + barbe simple',prix:'26 €',detail:'Coupe traditionnelle (ciseaux ou tondeuse, hors dégradé à blanc) et mise en forme légère. Idéal pour un rendu net, naturel et intemporel. Taille, traçage et entretien rapide de la barbe.'},
-		{titre:'Forfait Coupe + barbe à l\'ancienne',prix:'36 €',detail:'Coupe traditionnelle (ciseaux ou tondeuse) et mise en forme légère. Idéal pour un rendu net, naturel et intemporel. Taille et rasage traditionnel de la barbe avec techniques et outils dédiés pour un résultat net et soigné.'}
+		{titre:'Dégradé à blanc',prix:'20 €'},
+		{titre:'Classique',prix:'20 €'},
+		{titre:'Forfait Coupe + barbe simple',prix:'26 €'},
+		{titre:'Forfait Coupe + barbe à l\'ancienne',prix:'36 €'}
 ],
 	'Femme':[],
 	'Enfant':[],
@@ -549,7 +549,7 @@ p.appendChild(h);p.appendChild(m);p.appendChild(q);p.appendChild(f);document.bod
   ['Couleur & soins','Tarifs couleur, permanente, balayage, événements et soins']
 ].forEach(function(item){
   var qb=document.createElement('button');qb.type='button';qb.textContent=item[0];
-  qb.addEventListener('click',function(){var k=item[0],list=PRESETS[k];if(Array.isArray(list)){add('u',item[1]);if(!list.length){add('a','Tarifs en cours de mise à jour.');return;}var box=document.createElement('div');box.className='a';list.forEach(function(it){var row=document.createElement('div');row.style.marginBottom='10px';row.style.paddingBottom='8px';row.style.borderBottom='1px solid rgba(0,0,0,.08)';var name=document.createElement('div');name.textContent=it.titre;name.style.fontSize='0.94em';name.style.lineHeight='1.3';var price=document.createElement('div');price.textContent=it.prix.replace(/\s*€/,'\u00A0€');price.style.fontSize='0.88em';price.style.opacity='0.8';price.style.marginTop='2px';row.appendChild(name);row.appendChild(price);box.appendChild(row);});m.appendChild(box);m.scrollTop=m.scrollHeight;}else{sendMsg(item[1]);}});
+  qb.addEventListener('click',function(){var k=item[0],list=PRESETS[k];if(Array.isArray(list)){add('u',item[1]);if(!list.length){add('a','Tarifs en cours de mise à jour.');return;}var box=document.createElement('div');box.className='a';box.style.lineHeight='1.2';list.forEach(function(it,idx){var row=document.createElement('div');row.style.margin='0';row.style.padding=idx?'5px 0 0':'0';if(idx){row.style.borderTop='1px solid rgba(0,0,0,.08)';}var name=document.createElement('div');name.textContent=it.titre;name.style.margin='0';name.style.fontSize='0.93em';var price=document.createElement('div');price.textContent=it.prix.replace(/\s*€/,'\u00A0€');price.style.margin='1px 0 0';price.style.fontSize='0.86em';price.style.opacity='0.8';row.appendChild(name);row.appendChild(price);box.appendChild(row);});m.appendChild(box);m.scrollTop=m.scrollHeight;}else{sendMsg(item[1]);}});
   q.appendChild(qb);
 });
 function add(c,t){var d=document.createElement('div');d.className=c;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
