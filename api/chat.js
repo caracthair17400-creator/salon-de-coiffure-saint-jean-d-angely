@@ -63,7 +63,7 @@ export default async function handler(req, res) {
 
   const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 20000);
+  const timer = setTimeout(() => ctrl.abort(), 35000);
   try {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
       method: 'POST',
@@ -71,7 +71,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents,
-        generationConfig: { maxOutputTokens: 500, temperature: 0.4 },
+        generationConfig: { maxOutputTokens: 300, temperature: 0.4 },
       }),
       signal: ctrl.signal,
     });
